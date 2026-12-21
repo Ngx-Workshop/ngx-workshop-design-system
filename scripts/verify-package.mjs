@@ -53,17 +53,34 @@ export class Consumer { height = 0; saveState:NgxSaveState = "error"; retryState
       loadPaths: [path.join(root, 'node_modules')],
     },
   );
-  for (const family of ['Inter', 'Public Sans', 'DM Mono']) {
-    if (!result.css.includes(family)) throw Error(`Missing packaged NASA font: ${family}`);
+  for (const family of [
+    'Inter',
+    'Public Sans',
+    'DM Mono',
+    'Archivo Black',
+    'Space Grotesk',
+    'DM Serif Display',
+    'IBM Plex Mono',
+  ]) {
+    if (!result.css.includes(family)) throw Error(`Missing packaged font: ${family}`);
   }
   if (
     !result.css.includes('data:font/woff2;base64,') ||
     !result.css.includes('data:image/svg+xml,')
   )
     throw Error('Missing embedded NASA assets');
-  for (const file of ['INTER-OFL.txt', 'PUBLICSANS-OFL.txt', 'DMMONO-OFL.txt', 'NASA-ASSETS.md']) {
+  for (const file of [
+    'INTER-OFL.txt',
+    'PUBLICSANS-OFL.txt',
+    'DMMONO-OFL.txt',
+    'NASA-ASSETS.md',
+    'archivo-black-OFL.txt',
+    'dm-serif-display-OFL.txt',
+    'ibm-plex-mono-OFL.txt',
+    'space-grotesk-OFL.txt',
+  ]) {
     if (!readFileSync(path.join(target, 'styles', file), 'utf8').length)
-      throw Error(`Missing NASA attribution: ${file}`);
+      throw Error(`Missing asset attribution: ${file}`);
   }
   for (const [name, color] of [
     ['orange', '#ff5d00'],
@@ -98,6 +115,10 @@ export class Consumer { height = 0; saveState:NgxSaveState = "error"; retryState
     'nasa-dark',
     'reeses-light',
     'reeses-dark',
+    'academy-light',
+    'academy-dark',
+    'rewind-light',
+    'rewind-dark',
   ]) {
     if (!result.css.includes(`html[data-ngx-theme=${theme}]`))
       throw Error(`Packaged ${theme} theme is missing`);

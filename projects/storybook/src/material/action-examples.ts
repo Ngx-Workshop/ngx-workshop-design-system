@@ -47,7 +47,8 @@ import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
             mat-icon-button
             aria-label="Favorite workshop"
             [disabled]="disabled()"
-            (click)="activate('Icon')"
+            [attr.aria-pressed]="favorite()"
+            (click)="favorite.set(!favorite()); activate('Icon')"
           >
             <mat-icon svgIcon="ngx:star" /></button
           ><button
@@ -55,6 +56,13 @@ import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
             aria-label="Add workshop"
             [disabled]="disabled()"
             (click)="activate('FAB')"
+          >
+            <mat-icon svgIcon="ngx:add" /></button
+          ><button
+            mat-mini-fab
+            aria-label="Add lesson"
+            [disabled]="disabled()"
+            (click)="activate('Mini FAB')"
           >
             <mat-icon svgIcon="ngx:add" /></button
           ><button mat-fab extended [disabled]="disabled()" (click)="activate('Extended FAB')">
@@ -98,7 +106,7 @@ import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
             (click)="count.set(0)"
           >
             Notifications</button
-          ><span matBadge="!" matBadgeDescription="Attention required" matBadgeSize="small"
+          ><span matBadge="•" matBadgeDescription="Attention required" matBadgeSize="small"
             >System alert</span
           ><span matBadge="12" [matBadgeDisabled]="true" matBadgeDescription="Archived notices"
             >Archived</span
@@ -205,6 +213,7 @@ export class ActionExamples {
     'close',
     'info',
   ];
+  readonly favorite = signal(false);
   readonly increment = (n: number) => n + 1;
   activate(name: string): void {
     this.lastAction.set(name + ' action activated');

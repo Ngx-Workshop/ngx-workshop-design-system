@@ -1,0 +1,298 @@
+@use '@angular/material' as mat;
+:host {
+  display: block;
+  --rule: var(--ngx-rule-width) solid var(--ngx-color-border);
+}
+main {
+  max-width: 1460px;
+  margin: auto;
+  padding: clamp(18px, 4vw, 56px);
+  font: 400 16px/1.5 var(--ngx-font-body);
+}
+header,
+.row,
+.snack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+header {
+  align-items: end;
+  padding-bottom: 48px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h3 {
+  font: 400 26px/34px var(--ngx-font-heading);
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.15;
+  margin-top: 24px;
+}
+p {
+  color: var(--ngx-color-muted);
+}
+.kicker,
+h2,
+output {
+  color: var(--ngx-color-secondary);
+  font: 500 13px/20px var(--ngx-font-mono);
+  text-transform: uppercase;
+}
+h2 {
+  margin-bottom: 32px;
+}
+.swatches {
+  display: flex;
+  gap: 7px;
+}
+.swatches span {
+  width: clamp(32px, 4.5vw, 65px);
+  aspect-ratio: 1.2;
+  border-radius: var(--ngx-radius);
+}
+.layout {
+  display: grid;
+  gap: clamp(32px, 7vw, 102px);
+  border-top: 1px solid var(--ngx-color-outline);
+  padding: 44px 0 64px;
+}
+section {
+  min-width: 0;
+}
+.top {
+  grid-template-columns: 1.65fr 1fr;
+}
+.middle {
+  grid-template-columns: 1fr 1fr;
+}
+.bottom {
+  grid-template-columns: 1fr 1fr 0.68fr;
+}
+.fields {
+  margin: 44px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  max-width: 630px;
+  align-items: center;
+}
+mat-form-field {
+  min-width: 0;
+}
+.actions {
+  justify-content: flex-start;
+}
+.actions button {
+  min-width: clamp(120px, 12vw, 175px);
+}
+.success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ngx-color-success);
+}
+.learner {
+  max-width: 400px;
+}
+mat-card,
+.surface {
+  padding: 24px;
+  min-height: 224px;
+}
+mat-card {
+  min-height: 248px;
+  margin-bottom: 48px;
+  gap: 14px;
+  > p {
+    font-size: 14px;
+  }
+  .row {
+    margin-top: auto;
+  }
+  button[aria-pressed] {
+    color: var(--ngx-color-secondary);
+  }
+  button[aria-pressed='true'] {
+    background: var(--ngx-color-action);
+    color: var(--ngx-color-on-action);
+  }
+}
+mat-card,
+.surface,
+ngx-action-bar {
+  @include mat.button-overrides(
+    (
+      filled-container-height: 40px,
+      text-container-height: 40px,
+    )
+  );
+  [mat-flat-button] {
+    min-width: 124px;
+  }
+}
+.surface {
+  background: var(--ngx-color-surface);
+  border: var(--rule);
+  box-shadow: var(--ngx-depth);
+  border-radius: var(--ngx-radius);
+  display: grid;
+  gap: 20px;
+  .row {
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}
+ngx-action-bar + article {
+  margin-top: 32px;
+}
+.table-frame,
+mat-paginator {
+  border: 1px solid var(--ngx-color-outline);
+  border-radius: var(--ngx-radius);
+  overflow: auto;
+}
+mat-paginator {
+  margin-top: 18px;
+  padding: 4px 0;
+}
+th {
+  background: var(--ngx-color-surface-low);
+  font: var(--ngx-font-label);
+}
+td {
+  font-size: 16px;
+}
+.tag {
+  display: inline-block;
+  padding: 5px 12px;
+  width: min(100%, 124px);
+  text-align: center;
+  font: var(--ngx-font-label);
+  font-size: 14px;
+  color: var(--ngx-color-deep);
+  background: var(--ngx-color-accent);
+  border-radius: var(--ngx-radius);
+}
+.published {
+  background: var(--ngx-color-mint);
+  color: var(--ngx-color-text);
+}
+:host-context([data-ngx-theme^='rewind']) .published {
+  color: var(--ngx-color-deep);
+}
+.lab {
+  max-width: 494px;
+}
+.lab .row {
+  margin-top: 40px;
+  justify-content: flex-start;
+  gap: clamp(20px, 4vw, 56px);
+}
+.run {
+  width: 204px;
+  height: 62px;
+}
+.progress mat-progress-bar {
+  width: 75%;
+}
+.snack {
+  background: var(--ngx-color-text);
+  color: var(--ngx-color-canvas);
+  padding: 8px 12px 8px 20px;
+  border-radius: var(--ngx-radius);
+  gap: 4px;
+  span {
+    margin-right: auto;
+  }
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--ngx-color-canvas),
+    )
+  );
+  @include mat.icon-button-overrides(
+    (
+      icon-color: var(--ngx-color-canvas),
+    )
+  );
+}
+ngx-inline-status {
+  display: flex;
+  margin-top: 40px;
+}
+mat-vertical-stepper {
+  @include mat.stepper-overrides(
+    (
+      container-color: transparent,
+    )
+  );
+}
+footer {
+  border-top: 1px solid var(--ngx-color-outline);
+  padding-top: 32px;
+}
+@media (max-width: 1100px) {
+  .layout {
+    gap: 32px;
+  }
+  .top,
+  .middle {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fields {
+    gap: 28px 16px;
+  }
+}
+@media (max-width: 860px) {
+  .top,
+  .middle,
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding: 32px 0;
+  }
+  .lab,
+  .learner {
+    max-width: 100%;
+  }
+  h2,
+  mat-card {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 560px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 32px 0;
+  }
+  .actions,
+  .row {
+    gap: 12px;
+  }
+  .surface,
+  mat-card {
+    padding: 16px;
+  }
+  td,
+  th {
+    padding: 4px;
+    font-size: 13px;
+  }
+  .tag {
+    padding: 4px;
+    font-size: 12px;
+  }
+}

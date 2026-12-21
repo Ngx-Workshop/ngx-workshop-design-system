@@ -18,12 +18,12 @@
   letter-spacing: 0.16em;
 }
 .material-demo h1 {
-  font: 600 clamp(26px, 4vw, 40px) var(--ngx-font-mono);
+  font: 600 clamp(26px, 4vw, 40px) var(--ngx-font-heading);
   letter-spacing: -1px;
   margin: 16px 0;
 }
 .material-demo h2 {
-  font: 500 20px var(--ngx-font-mono);
+  font: 500 20px var(--ngx-font-heading);
 }
 .material-demo p {
   line-height: 1.75;
@@ -237,5 +237,7 @@
   display: block;
   padding: 24px;
   @include ngx.expansion-theme();
-  .warning-toggle { @include ngx.warning-slide-toggle(); }
+  .warning-toggle {
+    @include ngx.warning-slide-toggle();
+  }
 }

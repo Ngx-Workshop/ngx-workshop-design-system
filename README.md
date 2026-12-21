@@ -10,8 +10,10 @@ npm run storybook
 ```
 
 Open http://localhost:6006. Start with **Start here → Workshop frequency → Overview**.
+Open **Foundations → Workshop UI → Component Sets** for the [Figma component index and theme guide](docs/figma-components.md). Compare Academy and Rewind in light and dark, or try the interactive workshop previews.
+
 Explore **Material → Catalog → Overview** for the searchable index of all 36 installed Material UI families, with 92 new state stories and working interactions. See the [coverage matrix](docs/material-coverage.md).
-The toolbar switches Neon, Neutral, Light / Daylight, Amber / Dawn, Amber / Dusk, Teal Light/Dark, NASA Light/Dark and Reese’s Light/Dark themes, including Material overlays.
+The toolbar switches Neon, Neutral, Light / Daylight, Amber / Dawn, Amber / Dusk, Teal Light/Dark, NASA Light/Dark, Reese’s Light/Dark, Academy Light/Dark and Rewind Light/Dark themes, including Material overlays.
 Daylight pairs pale surfaces with deep cyan and magenta; Dusk draws on amber city light, sage accents and olive-charcoal shadows. Dawn is its light counterpart, with warm ivory, amber, olive and terracotta.
 The Teal pair combines teal, orange and gold on ivory or deep indigo surfaces.
 NASA pairs insignia blue/red with cool white or near-black surfaces, Inter headings, Public Sans body text and DM Mono labels. Grid panels include a faint repeating insignia. Fonts and artwork are bundled for offline use.

@@ -1,0 +1,379 @@
+@use '@angular/material' as mat;
+
+// Guest and UI collections, Ngx-Workshop UI Components (3:552).
+// Action is a fill. In Rewind light the link role also serves as accessible
+// primary ink for Material controls that place primary directly on paper.
+@mixin themes() {
+  html[data-ngx-theme='academy-light'] {
+    --ngx-chevron-image: url('data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 overflow=%22visible%22 style=%22display: block;%22 width=%22204%22 height=%2262%22 viewBox=%220 0 204 62%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%0A%3Cg id=%22Chevron%22%3E%0A%3Cpath id=%22Vector%22 d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22 fill=%22%232249CA%22/%3E%0A%3C/g%3E%0A%3C/svg%3E');
+    --ngx-color-canvas: #f9f7f0;
+    --ngx-color-surface: #ffffff;
+    --ngx-color-text: #152340;
+    --ngx-color-muted: #45546b;
+    --ngx-color-primary: #2249ca;
+    --ngx-color-on-primary: #ffffff;
+    --ngx-color-action: #2249ca;
+    --ngx-color-on-action: #ffffff;
+    --ngx-color-action-hover: #163596;
+    --ngx-color-secondary: #2148bd;
+    --ngx-color-border: #dadddc;
+    --ngx-color-accent: #ffd3a8;
+    --ngx-color-mint: #dcece6;
+    --ngx-color-tint: #e4ebfc;
+    --ngx-color-band: #203fa8;
+    --ngx-color-deep: #142342;
+    --ngx-color-on-error: #ffffff;
+    --ngx-color-on-secondary: #ffffff;
+    --ngx-color-error: #ad2539;
+    --ngx-color-warning: #865000;
+    --ngx-color-success: #08664c;
+    --ngx-color-surface-high: #ffffff;
+    --ngx-color-surface-low: #eef1f8;
+    --ngx-color-surface-highest: #ffffff;
+    --ngx-color-outline: #67728a;
+  }
+  html[data-ngx-theme='academy-dark'] {
+    --ngx-chevron-image: url('data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 overflow=%22visible%22 style=%22display: block;%22 width=%22204%22 height=%2262%22 viewBox=%220 0 204 62%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%0A%3Cg id=%22Chevron%22%3E%0A%3Cpath id=%22Vector%22 d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22 fill=%22%23A3C3FF%22/%3E%0A%3C/g%3E%0A%3C/svg%3E');
+    --ngx-color-canvas: #111b2e;
+    --ngx-color-surface: #1d2a42;
+    --ngx-color-text: #f6f4ec;
+    --ngx-color-muted: #bdcbe2;
+    --ngx-color-primary: #a3c3ff;
+    --ngx-color-on-primary: #102249;
+    --ngx-color-action: #a3c3ff;
+    --ngx-color-on-action: #102249;
+    --ngx-color-action-hover: #c4d8ff;
+    --ngx-color-secondary: #a9c8ff;
+    --ngx-color-border: #394c69;
+    --ngx-color-accent: #ffcc92;
+    --ngx-color-mint: #28453f;
+    --ngx-color-tint: #23385f;
+    --ngx-color-band: #263f90;
+    --ngx-color-deep: #142342;
+    --ngx-color-on-error: #142342;
+    --ngx-color-on-secondary: #152340;
+    --ngx-color-error: #ff9faf;
+    --ngx-color-warning: #ffcc80;
+    --ngx-color-success: #87e5c3;
+    --ngx-color-surface-high: #283854;
+    --ngx-color-surface-low: #18253c;
+    --ngx-color-surface-highest: #354666;
+    --ngx-color-outline: #92a4c0;
+  }
+  html[data-ngx-theme='rewind-light'] {
+    --ngx-chevron-image: url('data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 overflow=%22visible%22 style=%22display: block;%22 width=%22204%22 height=%2262%22 viewBox=%220 0 204 62%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%0A%3Cg id=%22Chevron%22%3E%0A%3Cg id=%22Vector%22%3E%0A%3Cpath d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22 fill=%22%23FF69AE%22/%3E%0A%3Cmask id=%22stroke0_0_112%22 fill=%22white%22%3E%0A%3Cpath d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22/%3E%0A%3C/mask%3E%0A%3Cpath d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22 stroke-width=%224%22 stroke=%22%23201749%22 mask=%22url%28%23stroke0_0_112%29%22/%3E%0A%3C/g%3E%0A%3C/g%3E%0A%3C/svg%3E');
+    --ngx-color-canvas: #fff7dd;
+    --ngx-color-surface: #fffdf6;
+    --ngx-color-text: #201749;
+    --ngx-color-muted: #51496b;
+    --ngx-color-primary: #5627ca;
+    --ngx-color-on-primary: #ffffff;
+    --ngx-color-action: #ff69ae;
+    --ngx-color-on-action: #201749;
+    --ngx-color-action-hover: #ff97c8;
+    --ngx-color-secondary: #5627ca;
+    --ngx-color-border: #211745;
+    --ngx-color-accent: #ffdf42;
+    --ngx-color-mint: #6ff5d1;
+    --ngx-color-tint: #cebaff;
+    --ngx-color-band: #5633cf;
+    --ngx-color-deep: #201749;
+    --ngx-color-on-error: #ffffff;
+    --ngx-color-on-secondary: #ffffff;
+    --ngx-color-error: #a61646;
+    --ngx-color-warning: #804500;
+    --ngx-color-success: #006653;
+    --ngx-color-surface-high: #ffffff;
+    --ngx-color-surface-low: #f3edff;
+    --ngx-color-surface-highest: #ffffff;
+    --ngx-color-outline: #201749;
+  }
+  html[data-ngx-theme='rewind-dark'] {
+    --ngx-chevron-image: url('data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 overflow=%22visible%22 style=%22display: block;%22 width=%22204%22 height=%2262%22 viewBox=%220 0 204 62%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%0A%3Cg id=%22Chevron%22%3E%0A%3Cg id=%22Vector%22%3E%0A%3Cpath d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22 fill=%22%23FF77B8%22/%3E%0A%3Cmask id=%22stroke0_0_112%22 fill=%22white%22%3E%0A%3Cpath d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22/%3E%0A%3C/mask%3E%0A%3Cpath d=%22M0 0H186L204 31L186 62H0L10 31L0 0Z%22 stroke-width=%224%22 stroke=%22%23201749%22 mask=%22url%28%23stroke0_0_112%29%22/%3E%0A%3C/g%3E%0A%3C/g%3E%0A%3C/svg%3E');
+    --ngx-color-canvas: #1d153d;
+    --ngx-color-surface: #302454;
+    --ngx-color-text: #fff7de;
+    --ngx-color-muted: #d7cdeb;
+    --ngx-color-primary: #ff77b8;
+    --ngx-color-on-primary: #211744;
+    --ngx-color-action: #ff77b8;
+    --ngx-color-on-action: #211744;
+    --ngx-color-action-hover: #ffaacf;
+    --ngx-color-secondary: #6fffe2;
+    --ngx-color-border: #bfa5ff;
+    --ngx-color-accent: #ffdf42;
+    --ngx-color-mint: #65f5d1;
+    --ngx-color-tint: #bd9bff;
+    --ngx-color-band: #4721b0;
+    --ngx-color-deep: #201749;
+    --ngx-color-on-error: #201749;
+    --ngx-color-on-secondary: #201749;
+    --ngx-color-error: #ff96aa;
+    --ngx-color-warning: #ffdf42;
+    --ngx-color-success: #6ff5d1;
+    --ngx-color-surface-high: #412f67;
+    --ngx-color-surface-low: #271e48;
+    --ngx-color-surface-highest: #52417d;
+    --ngx-color-outline: #bfa5ff;
+  }
+  html[data-ngx-theme='academy-light'],
+  html[data-ngx-theme='academy-dark'] {
+    --ngx-font-body: 'Inter', system-ui, sans-serif;
+    --ngx-font-heading: 'DM Serif Display', Georgia, serif;
+    --ngx-label-weight: 600;
+    --ngx-radius: 10px;
+    --ngx-filter-radius: 24px;
+    --ngx-rule-width: 1px;
+    --ngx-depth: none;
+    --ngx-background-pattern-image: repeating-linear-gradient(
+      137deg,
+      var(--ngx-color-primary) 0 1.5px,
+      transparent 1.5px 24px
+    );
+    --ngx-background-pattern-size: 100% 100%;
+  }
+  html[data-ngx-theme='rewind-light'],
+  html[data-ngx-theme='rewind-dark'] {
+    --ngx-font-body: 'Space Grotesk', system-ui, sans-serif;
+    --ngx-font-heading: 'Archivo Black', system-ui, sans-serif;
+    --ngx-label-weight: 700;
+    --ngx-radius: 4px;
+    --ngx-filter-radius: var(--ngx-radius);
+    --ngx-rule-width: 2px;
+    --ngx-action-border: 2px solid var(--ngx-color-deep);
+    --ngx-depth: 3px 3px 0 var(--ngx-shadow-ink, #1e1744);
+    --ngx-background-pattern-image:
+      radial-gradient(circle at 50% 50%, var(--ngx-color-action) 3px, transparent 3.5px),
+      linear-gradient(45deg, transparent 6px, var(--ngx-color-secondary) 6px 8px, transparent 8px),
+      linear-gradient(135deg, transparent 6px, var(--ngx-color-secondary) 6px 8px, transparent 8px),
+      linear-gradient(225deg, transparent 6px, var(--ngx-color-secondary) 6px 8px, transparent 8px),
+      linear-gradient(315deg, transparent 6px, var(--ngx-color-secondary) 6px 8px, transparent 8px);
+    --ngx-background-pattern-size: 75px 38px;
+  }
+  html[data-ngx-theme='rewind-dark'] {
+    --ngx-shadow-ink: #090621;
+  }
+
+  html[data-ngx-theme='academy-light'],
+  html[data-ngx-theme='academy-dark'],
+  html[data-ngx-theme='rewind-light'],
+  html[data-ngx-theme='rewind-dark'] {
+    --ngx-color-danger: var(--ngx-color-error);
+    --ngx-color-on-danger: var(--ngx-color-on-error);
+    --ngx-color-violet: var(--ngx-color-secondary);
+    --ngx-font-mono: 'IBM Plex Mono', monospace;
+    --ngx-font-label: var(--ngx-label-weight) 15px/20px var(--ngx-font-body);
+    --ngx-code-font: var(--ngx-font-mono);
+    --ngx-background-pattern-display: block;
+    --ngx-background-lattice-display: none;
+    --ngx-background-opacity: 0.14;
+    --ngx-grid-color: transparent;
+    --ngx-scanline-opacity: 0;
+    --ngx-glow: none;
+    --ngx-overlay-backdrop-color: var(--ngx-color-deep);
+
+    @include mat.theme-overrides(
+      (
+        outline: var(--ngx-color-outline),
+      )
+    );
+    @include mat.button-overrides(
+      (
+        filled-container-color: var(--ngx-color-action),
+        filled-label-text-color: var(--ngx-color-on-action),
+        filled-state-layer-color: var(--ngx-color-on-action),
+        protected-container-color: var(--ngx-color-action),
+        protected-label-text-color: var(--ngx-color-on-action),
+        protected-container-shape: var(--ngx-radius),
+        protected-container-elevation-shadow: var(--ngx-depth),
+        outlined-outline-color: var(--ngx-color-outline),
+        outlined-outline-width: var(--ngx-rule-width),
+        outlined-label-text-color: var(--ngx-color-secondary),
+        text-label-text-color: var(--ngx-color-secondary),
+      )
+    );
+    @each $kind in filled, protected, outlined, text, tonal {
+      @include mat.button-overrides(
+        (
+          #{$kind}-label-text-font: var(--ngx-font-body),
+          #{$kind}-label-text-size: 15px,
+          #{$kind}-label-text-weight: var(--ngx-label-weight),
+          #{$kind}-label-text-tracking: normal,
+          #{$kind}-container-height: 48px
+        )
+      );
+    }
+    :is(button, a):is(
+        [mat-flat-button],
+        [mat-raised-button],
+        [matButton='filled'],
+        [matButton='elevated']
+      ):not([ngxButton]):not(:disabled) {
+      border: var(--ngx-action-border, none);
+      box-shadow: var(--ngx-depth);
+      &:hover {
+        background-color: var(--ngx-color-action-hover);
+      }
+    }
+    @include mat.snack-bar-overrides(
+      (
+        container-color: var(--ngx-color-text),
+        supporting-text-color: var(--ngx-color-canvas),
+        button-color: var(--ngx-color-canvas),
+      )
+    );
+    @include mat.stepper-overrides(
+      (
+        header-selected-state-icon-background-color: var(--ngx-color-action),
+        header-selected-state-icon-foreground-color: var(--ngx-color-on-action),
+      )
+    );
+    @include mat.table-overrides(
+      (
+        header-headline-weight: var(--ngx-label-weight),
+        header-headline-size: 15px,
+        row-item-label-text-size: 16px,
+      )
+    );
+    @include mat.checkbox-overrides(
+      (
+        selected-icon-color: var(--ngx-color-action),
+        selected-checkmark-color: var(--ngx-color-on-action),
+        selected-focus-icon-color: var(--ngx-color-action),
+        selected-hover-icon-color: var(--ngx-color-action),
+        selected-pressed-icon-color: var(--ngx-color-action),
+      )
+    );
+    @include mat.slide-toggle-overrides(
+      (
+        selected-track-color: var(--ngx-color-action),
+        selected-hover-track-color: var(--ngx-color-action-hover),
+        selected-focus-track-color: var(--ngx-color-action),
+        selected-pressed-track-color: var(--ngx-color-action),
+        selected-hover-handle-color: var(--ngx-color-on-action),
+        selected-focus-handle-color: var(--ngx-color-on-action),
+        selected-pressed-handle-color: var(--ngx-color-on-action),
+        selected-handle-color: var(--ngx-color-on-action),
+        selected-icon-color: var(--ngx-color-action),
+      )
+    );
+    mat-header-row,
+    tr[mat-header-row] {
+      background: var(--ngx-color-surface-low);
+    }
+    button[mat-icon-button][aria-pressed='true'] {
+      background: var(--ngx-color-action);
+      color: var(--ngx-color-on-action);
+    }
+    @include mat.fab-overrides(
+      (
+        container-color: var(--ngx-color-action),
+        foreground-color: var(--ngx-color-on-action),
+        small-container-color: var(--ngx-color-action),
+        small-foreground-color: var(--ngx-color-on-action),
+        container-shape: var(--ngx-radius),
+        small-container-shape: var(--ngx-radius),
+        extended-container-shape: var(--ngx-radius),
+      )
+    );
+    @include mat.card-overrides(
+      (
+        outlined-container-elevation: var(--ngx-depth),
+        outlined-container-color: var(--ngx-color-surface),
+        outlined-outline-width: var(--ngx-rule-width),
+        elevated-container-shape: var(--ngx-radius),
+        filled-container-shape: var(--ngx-radius),
+        title-text-font: var(--ngx-font-heading),
+        title-text-weight: 400,
+        title-text-size: 26px,
+        title-text-line-height: 34px,
+      )
+    );
+    @include mat.form-field-overrides(
+      (
+        outlined-outline-width: var(--ngx-rule-width),
+      )
+    );
+    @include mat.dialog-overrides(
+      (
+        container-shape: var(--ngx-radius),
+        container-elevation-shadow: var(--ngx-depth),
+        container-color: var(--ngx-color-surface),
+        subhead-font: var(--ngx-font-heading),
+        subhead-weight: 400,
+        subhead-size: 26px,
+        subhead-line-height: 34px,
+      )
+    );
+    @include mat.progress-bar-overrides(
+      (
+        active-indicator-height: 7px,
+        track-height: 7px,
+        track-shape: 4px,
+        active-indicator-color: var(--ngx-color-action),
+        track-color: var(--ngx-color-border),
+      )
+    );
+    @include mat.chips-overrides(
+      (
+        container-shape-radius: var(--ngx-filter-radius),
+        outline-width: var(--ngx-rule-width),
+        outline-color: var(--ngx-color-outline),
+        elevated-selected-container-color: var(--ngx-color-action),
+        selected-label-text-color: var(--ngx-color-on-action),
+        with-icon-selected-icon-color: var(--ngx-color-on-action),
+      )
+    );
+    mat-chip-listbox[ngxFilterGroup] {
+      @include mat.chips-overrides(
+        (
+          container-height: 40px,
+          label-text-weight: var(--ngx-label-weight),
+          label-text-size: 15px,
+        )
+      );
+    }
+    ngx-status {
+      @include mat.chips-overrides(
+        (
+          container-shape-radius: 24px,
+          container-height: 40px,
+        )
+      );
+      @each $tone, $role in (success: success, warning: warning, error: error, info: primary) {
+        [data-tone='#{$tone}'] {
+          @include mat.chips-overrides(
+            (
+              outline-color: var(--ngx-color-#{$role}),
+            )
+          );
+        }
+      }
+    }
+    .ngx-button[data-ngx-tone='primary'][data-ngx-surface='filled'] {
+      --button-accent: var(--ngx-color-action);
+      --button-on-accent: var(--ngx-color-on-action);
+
+      // Original Figma chevron fills, scaled with the button's label and hit target.
+      &[data-ngx-shape='chevron']:not(:disabled) {
+        // Keep the label on a solid fill if the image is unavailable.
+        background-color: var(--button-accent);
+        background-clip: content-box;
+        padding-block: 4px;
+        .ngx-button-decoration::before {
+          clip-path: none;
+          background: var(--ngx-chevron-image) center / 100% 100% no-repeat;
+        }
+      }
+    }
+    ngx-action-bar {
+      --ngx-action-heading-compact-size: 18px;
+      --ngx-action-heading-font: var(--ngx-label-weight) 22px/28px var(--ngx-font-body);
+      --ngx-save-feedback-font-size: 14px;
+      border: var(--ngx-rule-width) solid var(--ngx-color-border);
+      border-radius: var(--ngx-radius);
+      background: var(--ngx-color-surface);
+      padding: 16px 24px;
+    }
+  }
+}

@@ -47,3 +47,5 @@
 - [023 — Responsive workspace density](023-responsive-density/spec.md) — Complete locally; publication deferred
 
 - [024-static-deployment-cleanup](024-static-deployment-cleanup/spec.md): Static deployment cleanup; helper tests, Actions rollout and live Nginx entrypoints verified.
+
+- [025 — Figma UI components](025-figma-ui-components/spec.md) — Implemented locally, browser suite pending

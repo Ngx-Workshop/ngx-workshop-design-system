@@ -43,7 +43,7 @@ import {
         margin: 0;
         min-width: 0;
         overflow-wrap: anywhere;
-        font: 600 1rem/1.4 var(--ngx-font-heading);
+        font: var(--ngx-action-heading-font, 600 1rem/1.4 var(--ngx-font-heading));
       }
       .ngx-action-bar__indicators,
       .ngx-action-bar__feedback,
@@ -77,7 +77,7 @@ import {
           --ngx-save-feedback-gap: 0.25rem;
         }
         .ngx-action-bar__heading {
-          font-size: 0.875rem;
+          font-size: var(--ngx-action-heading-compact-size, 0.875rem);
         }
         .ngx-action-bar__indicators,
         .ngx-action-bar__feedback {

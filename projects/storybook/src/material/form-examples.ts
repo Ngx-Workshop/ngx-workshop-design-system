@@ -151,6 +151,10 @@ import { MaterialDemo } from './demo-shell';
           </p>
         }
         @case ('slider') {
+          <label>Playback volume: {{ volume() }}%</label>
+          <mat-slider min="0" max="100" [disabled]="disabled()">
+            <input matSliderThumb aria-label="Playback volume" [(ngModel)]="volume" />
+          </mat-slider>
           <label>Session capacity: {{ capacity() }} seats</label
           ><mat-slider min="0" max="100" step="5" discrete showTickMarks [disabled]="disabled()"
             ><input
@@ -228,6 +232,7 @@ export class FormExamples {
   readonly checked = signal(true);
   readonly format = signal('live');
   readonly tracks = signal(['Angular']);
+  readonly volume = signal(65);
   readonly capacity = signal(40);
   readonly start = signal(30);
   readonly end = signal(90);

@@ -10,6 +10,10 @@ const palettes = {
   'nasa-light': { primary: '#0032a0', surface: '#f4f6fa', scheme: 'light' },
   'nasa-dark': { primary: '#92b9ff', surface: '#10131a', scheme: 'dark' },
   'reeses-light': { primary: '#a83e00', surface: '#fff0d9', scheme: 'light' },
+  'academy-light': { primary: '#2249ca', surface: '#ffffff', scheme: 'light' },
+  'academy-dark': { primary: '#a3c3ff', surface: '#1d2a42', scheme: 'dark' },
+  'rewind-light': { primary: '#5627ca', surface: '#fffdf6', scheme: 'light' },
+  'rewind-dark': { primary: '#ff77b8', surface: '#302454', scheme: 'dark' },
   'reeses-dark': { primary: '#ff5d00', surface: '#2f1c0b', scheme: 'dark' },
 };
 
@@ -124,6 +128,10 @@ test('showcase cycles all palettes and restores Neon', async ({ page }) => {
     'nasa-dark',
     'reeses-light',
     'reeses-dark',
+    'academy-light',
+    'academy-dark',
+    'rewind-light',
+    'rewind-dark',
     'neon',
   ]) {
     await page.getByRole('button', { name: 'Switch palette' }).click();
@@ -147,6 +155,10 @@ test('Storybook toolbar selects all added themes and restores Neon', async ({ pa
     ['NASA / Dark', 'nasa-dark'],
     ['Reese’s / Light', 'reeses-light'],
     ['Reese’s / Dark', 'reeses-dark'],
+    ['Academy / Light', 'academy-light'],
+    ['Academy / Dark', 'academy-dark'],
+    ['Rewind / Light', 'rewind-light'],
+    ['Rewind / Dark', 'rewind-dark'],
     ['Neon / Workshop', 'neon'],
   ]) {
     await page.getByRole('button', { name: new RegExp(current) }).click();

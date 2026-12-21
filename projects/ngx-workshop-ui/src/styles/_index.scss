@@ -3,6 +3,8 @@
 @use './buttons' as buttons;
 @use './code' as code;
 @use './overlays' as overlays;
+@use './learning';
+@use './learning-fonts';
 @use './nasa' as nasa;
 @use './reeses' as reeses;
 @forward './overlays' show overlay-styles, overlay-policy;
@@ -261,6 +263,7 @@
 // Include once, at the document root; CDK overlays inherit the same variables.
 @mixin theme() {
   @include nasa.fonts();
+  @include learning-fonts.fonts();
   @include buttons.button-styles();
   @include code.code-styles();
   @include overlays.overlay-styles();
@@ -524,6 +527,30 @@
     --ngx-grid-color: #ff5d000c;
     --ngx-scanline-opacity: 0;
     --ngx-glow: none;
+  }
+  html[data-ngx-theme='academy-light'],
+  html[data-ngx-theme='rewind-light'] {
+    color-scheme: light;
+    @include material-adapter(light);
+  }
+  @include learning.themes();
+  a[ngxTextLink] {
+    display: inline-flex;
+    gap: var(--ngx-space-2);
+    align-items: center;
+    min-height: 44px;
+    color: var(--ngx-color-secondary);
+    font: var(--ngx-font-label);
+    text-decoration: none;
+    &:hover[href],
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    &[aria-disabled='true'] {
+      opacity: 0.4;
+      cursor: default;
+    }
   }
   body {
     margin: 0;

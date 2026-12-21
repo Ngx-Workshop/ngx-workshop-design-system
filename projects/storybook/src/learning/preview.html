@@ -1,0 +1,235 @@
+<main>
+  <header>
+    <div>
+      <p class="kicker">NGX Workshop &nbsp; / &nbsp; Component preview</p>
+      <h1>{{ title() }}</h1>
+    </div>
+    <div class="swatches" role="img" [attr.aria-label]="title() + ' color palette'">
+      @for (color of colors; track color) {
+        <span [title]="color" [style.background]="'var(--ngx-color-' + color + ')'"></span>
+      }
+    </div>
+  </header>
+  <div class="layout top">
+    <section>
+      <h2>01 &nbsp; / &nbsp; Workshop authoring</h2>
+      <ngx-action-bar heading="Workshop editor" [sticky]="false">
+        <div ngxActionBarFeedback>
+          @if (dirty()) {
+            <ngx-inline-status tone="warning" label="Unsaved changes" [announce]="true" />
+          } @else {
+            <ngx-save-feedback state="saved" message="Changes saved" />
+          }
+        </div>
+        <button
+          mat-button
+          [disabled]="invalid() && !previewing()"
+          (click)="previewing.set(!previewing())"
+        >
+          {{ previewing() ? 'Edit' : 'Preview' }}
+        </button>
+        <button mat-flat-button (click)="save()" [disabled]="invalid()">Save</button>
+      </ngx-action-bar>
+      @if (previewing()) {
+        <article class="surface">
+          <p class="kicker">{{ draft().subject }}</p>
+          <h3>{{ draft().title }}</h3>
+          <p>
+            {{ draft().lessons ? 'Selected lessons' : 'All lessons' }} · Lab reminders
+            {{ draft().reminders ? 'on' : 'off' }}
+          </p>
+        </article>
+      } @else {
+        <div class="fields">
+          <mat-form-field appearance="outline">
+            <mat-label>Workshop title</mat-label>
+            <input
+              matInput
+              required
+              pattern=".*\S.*"
+              maxlength="80"
+              [ngModel]="draft().title"
+              (ngModelChange)="edit({ title: $event })"
+            />
+            <mat-hint>Shown in the workshop library.</mat-hint>
+            <mat-error>Enter a workshop title.</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Subject</mat-label>
+            <mat-select
+              [value]="draft().subject"
+              (selectionChange)="edit({ subject: $event.value })"
+            >
+              @for (subject of ['Angular', 'Rust', 'TypeScript', 'Node.js']; track subject) {
+                <mat-option [value]="subject">{{ subject }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-checkbox [checked]="draft().lessons" (change)="edit({ lessons: $event.checked })"
+            >Select lessons</mat-checkbox
+          >
+          <mat-slide-toggle
+            [checked]="draft().reminders"
+            (change)="edit({ reminders: $event.checked })"
+            >Lab reminders</mat-slide-toggle
+          >
+        </div>
+        <div class="row actions">
+          <button mat-flat-button [disabled]="invalid()" (click)="save()">Save changes</button>
+          <button mat-stroked-button (click)="draft.set(saved())">Cancel</button>
+          @if (!dirty()) {
+            <span class="success"><mat-icon svgIcon="ngx:check" /> Changes saved</span>
+          }
+        </div>
+      }
+    </section>
+    <section class="learner">
+      <h2>02 &nbsp; / &nbsp; Learner view</h2>
+      <mat-card appearance="outlined">
+        <p class="kicker">Angular &nbsp; / &nbsp; 6 lessons</p>
+        <h3>Angular signals</h3>
+        @if (emptyFilter()) {
+          <p>
+            {{
+              filter() === 'Completed' ? 'No completed workshops yet.' : 'No workshops in progress.'
+            }}
+          </p>
+          <button mat-button (click)="filter.set('All')">Show all workshops</button>
+        } @else {
+          <p>{{ completed() }} of 6 lessons complete</p>
+          <mat-progress-bar aria-label="Lesson progress" [value]="(completed() / 6) * 100" />
+          <div class="row">
+            @if (completed() === 6) {
+              <button mat-flat-button (click)="completed.set(0); filter.set('All')">
+                Start again
+              </button>
+            } @else {
+              <button mat-flat-button (click)="advance()">Continue</button>
+            }
+            <button
+              mat-icon-button
+              aria-label="Favorite workshop"
+              [attr.aria-pressed]="favorite()"
+              (click)="favorite.set(!favorite())"
+            >
+              <mat-icon svgIcon="ngx:star" />
+            </button>
+          </div>
+        }
+      </mat-card>
+      <ngx-workshop-filters [(filter)]="filter" />
+    </section>
+  </div>
+  <div class="layout middle">
+    <section>
+      <h2>03 &nbsp; / &nbsp; Workshop library</h2>
+      <div class="table-frame">
+        <table
+          mat-table
+          [dataSource]="rows()"
+          matSort
+          (matSortChange)="sortBy($event)"
+          aria-label="Workshop library"
+        >
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Workshop</th>
+            <td mat-cell *matCellDef="let row">{{ row.title }}</td>
+          </ng-container>
+          <ng-container matColumnDef="lessons">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Lessons</th>
+            <td mat-cell *matCellDef="let row">{{ row.lessons }}</td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="tag" [class.published]="row.status === 'Published'">{{
+                row.status
+              }}</span>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columns"></tr>
+          <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="count"
+        [pageIndex]="page().pageIndex"
+        [pageSize]="page().pageSize"
+        [pageSizeOptions]="[4, 8, 12]"
+        (page)="page.set($event)"
+        aria-label="Workshop pages"
+      />
+    </section>
+    <section class="lab">
+      <h2>04 &nbsp; / &nbsp; Coding lab</h2>
+      <ngx-code-block label="counter.ts" language="typescript" [code]="code" [wrap]="true" />
+      <div class="row">
+        <button
+          mat-flat-button
+          ngxButton
+          shape="chevron"
+          motion="none"
+          class="run"
+          (click)="ran.set(true)"
+        >
+          Run tests
+        </button>
+        <ngx-status [label]="ran() ? '6 of 6 passed' : 'All tests passed'" tone="success" />
+      </div>
+      <div class="row progress">
+        <mat-progress-bar aria-label="Lab progress" [value]="ran() ? 100 : 62" /><output
+          >{{ ran() ? 100 : 62 }}%</output
+        >
+      </div>
+    </section>
+  </div>
+  <div class="layout bottom">
+    <section>
+      <h2>05 &nbsp; / &nbsp; Confirmation</h2>
+      <article class="surface">
+        @if (confirmation() === 'open') {
+          <h3>Submit answers?</h3>
+          <p>You’ve answered all five questions. Submit them to see your results.</p>
+          <div class="row">
+            <button mat-button (click)="confirmation.set('cancelled')">Cancel</button>
+            <button mat-flat-button (click)="confirmation.set('submitted')">Submit</button>
+          </div>
+        } @else {
+          <h3 role="status">
+            {{ confirmation() === 'submitted' ? '5 of 5 correct' : 'Answers saved' }}
+          </h3>
+          <button mat-button (click)="confirmation.set('open')">Review answers</button>
+        }
+      </article>
+    </section>
+    <section>
+      <h2>06 &nbsp; / &nbsp; Feedback</h2>
+      @if (feedback() === 'error') {
+        <div class="snack">
+          <span role="status">Couldn’t save changes.</span>
+          <button mat-button (click)="feedback.set('saved')">Retry</button>
+          <button mat-icon-button aria-label="Dismiss" (click)="feedback.set('dismissed')">
+            <mat-icon svgIcon="ngx:close" />
+          </button>
+        </div>
+      } @else {
+        @if (feedback() === 'saved') {
+          <ngx-save-feedback state="saved" message="Changes saved" />
+        }
+        <button mat-button (click)="feedback.set('error')">Show save error</button>
+      }
+      <ngx-inline-status tone="success" label="6 checks passed" />
+      <ngx-inline-status tone="warning" label="1 unplaced item" />
+    </section>
+    <section>
+      <h2>07 &nbsp; / &nbsp; Steps</h2>
+      <mat-vertical-stepper aria-label="Learning steps" [selectedIndex]="1">
+        <ng-template matStepperIcon="edit"><mat-icon svgIcon="ngx:check" /></ng-template>
+        <mat-step label="Read"></mat-step>
+        <mat-step label="Code"></mat-step>
+        <mat-step label="Check"></mat-step>
+      </mat-vertical-stepper>
+    </section>
+  </div>
+  <footer class="kicker">NGX Workshop &nbsp; / &nbsp; {{ title() }}</footer>
+</main>

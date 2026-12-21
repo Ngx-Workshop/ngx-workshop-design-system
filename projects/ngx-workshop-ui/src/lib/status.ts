@@ -6,7 +6,7 @@ export type NgxStatusTone = 'success' | 'warning' | 'error' | 'info';
   selector: 'ngx-status',
   imports: [MatChipsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<mat-chip-set [attr.aria-label]="'Status: ' + label()"
+  template: `<mat-chip-set role="group" [attr.aria-label]="'Status: ' + label()"
     ><mat-chip [attr.data-tone]="tone()"
       ><span aria-hidden="true">● </span>{{ label() }}</mat-chip
     ></mat-chip-set

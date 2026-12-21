@@ -181,6 +181,10 @@ import { NgxPanel, NgxButton, NgxCodeBlock } from '@tmdjr/ngx-workshop-design-sy
       'nasa-dark',
       'reeses-light',
       'reeses-dark',
+      'academy-light',
+      'academy-dark',
+      'rewind-light',
+      'rewind-dark',
     ];
     const current = document.documentElement.getAttribute('data-ngx-theme') ?? 'neon';
     document.documentElement.setAttribute(

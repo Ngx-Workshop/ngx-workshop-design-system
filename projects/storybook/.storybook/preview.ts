@@ -23,6 +23,10 @@ const preview: Preview = {
         title: 'Theme',
         icon: 'paintbrush',
         items: [
+          { value: 'academy-light', title: 'Academy / Light' },
+          { value: 'academy-dark', title: 'Academy / Dark' },
+          { value: 'rewind-light', title: 'Rewind / Light' },
+          { value: 'rewind-dark', title: 'Rewind / Dark' },
           { value: 'neon', title: 'Neon / Workshop' },
           { value: 'neutral', title: 'Neutral / Minimal' },
           { value: 'light', title: 'Light / Daylight' },
